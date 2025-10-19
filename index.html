@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERLAND Script Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0f;
+            color: #e4e4e4;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated grid background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 157, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 157, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        @keyframes gridMove {
+            0% {
+                transform: translate(0, 0);
+            }
+            100% {
+                transform: translate(50px, 50px);
+            }
+        }
+
+        /* Animated background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 255, 157, 0.12);
+            border-radius: 50%;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Magical orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.2;
+            animation: pulse 10s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb1 {
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, #00ff9d 0%, transparent 70%);
+            top: -150px;
+            right: -150px;
+        }
+
+        .orb2 {
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, #00ff6a 0%, transparent 70%);
+            bottom: -200px;
+            left: -200px;
+            animation-delay: 5s;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.18;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.28;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo-symbol {
+            font-size: 3rem;
+            font-weight: 900;
+            font-style: italic;
+            background: linear-gradient(135deg, #00ff9d 0%, #39ff14 50%, #00ff6a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 157, 0.5));
+            font-family: Georgia, serif;
+            letter-spacing: -2px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #00ff9d 50%, #39ff14 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .subtitle {
+            color: #b8b8b8;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .powered-by {
+            font-size: 0.85rem;
+            color: #6b7280;
+        }
+
+        .powered-by a {
+            color: #00ff9d;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .powered-by a:hover {
+            color: #39ff14;
+            text-shadow: 0 0 10px rgba(0, 255, 157, 0.5);
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: rgba(18, 18, 24, 0.6);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 157, 0.15);
+            backdrop-filter: blur(20px);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 255, 157, 0.05);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: #00ff9d;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+        }
+
+        .search-icon {
+            font-size: 1.2rem;
+            color: #00ff9d;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #e4e4e4;
+            font-size: 0.95rem;
+        }
+
+        .search-box input::placeholder {
+            color: #6b7280;
+        }
+
+        select {
+            padding: 12px 16px;
+            background: rgba(0, 255, 157, 0.05);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 12px;
+            color: #e4e4e4;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        select:hover {
+            border-color: #00ff9d;
+        }
+
+        select option {
+            background: #1a1a24;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff9d, #39ff14);
+            color: #0a0a0f;
+            box-shadow: 0 4px 15px rgba(0, 255, 157, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 255, 157, 0.35);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 255, 157, 0.1);
+            color: #00ff9d;
+            border: 1.5px solid rgba(0, 255, 157, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 157, 0.2);
+            border-color: #00ff9d;
+            transform: translateY(-2px);
+        }
+
+        /* Upload Section */
+        .upload-section {
+            background: rgba(18, 18, 24, 0.6);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 255, 157, 0.15);
+            margin-bottom: 30px;
+            backdrop-filter: blur(20px);
+        }
+
+        .upload-section.hidden {
+            display: none;
+        }
+
+        .upload-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00ff9d, #39ff14);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 255, 157, 0.05);
+            border: 1px solid rgba(0, 255, 157, 0.2);
+            border-radius: 12px;
+            color: #e4e4e4;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: #00ff9d;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.2);
+        }
+
+        input[type="text"]::placeholder,
+        textarea::placeholder {
+            color: #6b7280;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Scripts Grid */
+        .scripts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .script-card {
+            background: rgba(0, 255, 157, 0.03);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 255, 157, 0.15);
+            border-radius: 16px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .script-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(135deg, #00ff9d, #39ff14, #00ff6a);
+            border-radius: 16px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .script-card:hover::before {
+            opacity: 1;
+        }
+
+        .script-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 15, 0.95);
+            border-radius: 16px;
+            z-index: -1;
+        }
+
+        .script-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 255, 157, 0.25);
+        }
+
+        .script-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid rgba(0, 255, 157, 0.2);
+        }
+
+        .script-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00ff9d, #39ff14);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .script-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            color: #b8b8b8;
+        }
+
+        .script-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .script-meta-item i {
+            color: #00ff9d;
+        }
+
+        .script-description {
+            color: #b8b8b8;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-verified {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-key {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .badge-universal {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .copy-btn {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 255, 157, 0.1);
+            border: 1.5px solid rgba(0, 255, 157, 0.3);
+            border-radius: 10px;
+            color: #00ff9d;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            background: rgba(0, 255, 157, 0.2);
+            border-color: #00ff9d;
+            transform: translateY(-2px);
+        }
+
+        .copy-btn.copied {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: #10b981;
+            color: #10b981;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #00ff9d;
+            font-size: 1.1rem;
+        }
+
+        .loading.hidden {
+            display: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 255, 157, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 157, 0.3);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 157, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+            }
+
+            .logo-symbol {
+                font-size: 2rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .scripts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="particles" id="particles"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-container">
+                <div class="logo-symbol">M</div>
+                <h1>MERLAND Script Hub</h1>
+            </div>
+            <p class="subtitle">Discover powerful scripts crafted by dark sorcery</p>
+            <p class="powered-by">Powered by <a href="https://scriptblox.com" target="_blank">ScriptBlox.com</a></p>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search" placeholder="Search scripts...">
+            </div>
+            <select id="game-sort">
+                <option value="">🎮 All Games</option>
+            </select>
+            <button id="load-btn" class="btn btn-primary">
+                📥 Load Scripts
+            </button>
+            <button id="toggle-upload" class="btn btn-secondary">
+                📤 Upload Script
+            </button>
+        </div>
+
+        <!-- Upload Section -->
+        <div id="upload-section" class="upload-section hidden">
+            <h3>💾 Upload Your Own Script</h3>
+            <div class="form-group">
+                <input type="text" id="script-title" placeholder="📝 Script Title">
+            </div>
+            <div class="form-group">
+                <input type="text" id="script-game" placeholder="🎮 Game Name">
+            </div>
+            <div class="form-group">
+                <textarea id="script-desc" placeholder="📄 Description" rows="3"></textarea>
+            </div>
+            <div class="form-group">
+                <textarea id="script-code" placeholder="💻 Script Code" rows="5"></textarea>
+            </div>
+            <button id="add-script" class="btn btn-primary">
+                ✨ Add Script
+            </button>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading hidden">
+            ⏳ Loading scripts...
+        </div>
+
+        <!-- Scripts Grid -->
+        <div id="scripts-container" class="scripts-grid"></div>
+    </div>
+
+    <script>
+        let allScripts = [];
+        const searchInput = document.getElementById('search');
+        const gameSort = document.getElementById('game-sort');
+        const loadBtn = document.getElementById('load-btn');
+        const toggleUploadBtn = document.getElementById('toggle-upload');
+        const addBtn = document.getElementById('add-script');
+        const scriptsContainer = document.getElementById('scripts-container');
+        const loading = document.getElementById('loading');
+        const uploadSection = document.getElementById('upload-section');
+        const titleInput = document.getElementById('script-title');
+        const gameInput = document.getElementById('script-game');
+        const descInput = document.getElementById('script-desc');
+        const codeInput = document.getElementById('script-code');
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 3 + 1.5;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = (Math.random() * 15 + 15) + 's';
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            
+            particlesContainer.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 20000);
+        }
+
+        setInterval(createParticle, 250);
+        for (let i = 0; i < 25; i++) {
+            setTimeout(createParticle, i * 100);
+        }
+
+        // Toggle upload section
+        toggleUploadBtn.addEventListener('click', () => {
+            uploadSection.classList.toggle('hidden');
+        });
+
+        // Load scripts
+        loadBtn.addEventListener('click', loadScripts);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') loadScripts();
+        });
+        gameSort.addEventListener('change', () => displayScripts(allScripts));
+
+        async function loadScripts() {
+            const query = searchInput.value.trim();
+            let url = query
+                ? `https://scriptblox.com/api/script/search?q=${encodeURIComponent(query)}`
+                : 'https://scriptblox.com/api/script/fetch';
+            
+            loading.classList.remove('hidden');
+            scriptsContainer.innerHTML = '';
+
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                allScripts = data.result?.scripts || [];
+                
+                if (allScripts.length === 0) {
+                    scriptsContainer.innerHTML = '<div style="text-align:center;color:#fbbf24;padding:40px;">No scripts found. Try a different search.</div>';
+                } else {
+                    updateGameFilter();
+                    displayScripts(allScripts);
+                }
+            } catch (error) {
+                scriptsContainer.innerHTML = '<div style="text-align:center;color:#ff6b6b;padding:40px;">Error loading scripts. The API might be down or blocked by CORS. Try refreshing the page.</div>';
+                console.error('Error:', error);
+            } finally {
+                loading.classList.add('hidden');
+            }
+        }
+
+        function updateGameFilter() {
+            const games = [...new Set(allScripts.map(script => script.game?.name).filter(Boolean))].sort();
+            gameSort.innerHTML = '<option value="">🎮 All Games</option>';
+            games.forEach(game => {
+                const option = document.createElement('option');
+                option.value = game;
+                option.textContent = game;
+                gameSort.appendChild(option);
+            });
+        }
+
+        async function addUserScript() {
+            const title = titleInput.value.trim();
+            const game = gameInput.value.trim();
+            const desc = descInput.value.trim();
+            const code = codeInput.value.trim();
+
+            if (!title || !code) {
+                alert('Please enter title and code.');
+                return;
+            }
+
+            const userScript = {
+                title,
+                game: { name: game || 'Custom' },
+                description: desc,
+                rawScript: null,
+                code,
+                isLocal: true,
+                views: 0,
+                verified: false,
+                key: false,
+                scriptType: 'free',
+                isUniversal: false,
+                isPatched: false,
+                createdAt: new Date().toISOString(),
+                image: ''
+            };
+
+            allScripts.unshift(userScript);
+            updateGameFilter();
+            displayScripts(allScripts);
+
+            titleInput.value = '';
+            gameInput.value = '';
+            descInput.value = '';
+            codeInput.value = '';
+            uploadSection.classList.add('hidden');
+        }
+
+        function displayScripts(scripts) {
+            scriptsContainer.innerHTML = '';
+            const selectedGame = gameSort.value;
+            const filteredScripts = selectedGame ? scripts.filter(script => script.game?.name === selectedGame) : scripts;
+
+            for (const script of filteredScripts.slice(0, 30)) {
+                const card = document.createElement('div');
+                card.className = 'script-card';
+                
+                // Add image if available
+                if (script.game?.imageUrl) {
+                    const img = document.createElement('img');
+                    img.className = 'script-image';
+                    img.src = script.game.imageUrl;
+                    img.alt = script.game.name || 'Game Image';
+                    img.onerror = function() {
+                        this.style.display = 'none';
+                    };
+                    card.appendChild(img);
+                }
+                
+                const title = document.createElement('h3');
+                title.className = 'script-title';
+                title.textContent = script.title;
+
+                const meta = document.createElement('div');
+                meta.className = 'script-meta';
+                meta.innerHTML = `
+                    <div class="script-meta-item">
+                        🎮 <span>${script.game?.name || 'Unknown'}</span>
+                    </div>
+                    <div class="script-meta-item">
+                        👁️ <span>${script.views || 0}</span>
+                    </div>
+                `;
+
+                const desc = document.createElement('p');
+                desc.className = 'script-description';
+                desc.textContent = script.description || script.matched?.join(', ') || 'No description';
+
+                const badges = document.createElement('div');
+                badges.className = 'badges';
+                
+                if (script.verified) {
+                    const badge = document.createElement('span');
+                    badge.className = 'badge badge-verified';
+                    badge.innerHTML = '✅ Verified';
+                    badges.appendChild(badge);
+                }
+                if (script.key) {
+                    const badge = document.createElement('span');
+                    badge.className = 'badge badge-key';
+                    badge.innerHTML = '🔑 Key Required';
+                    badges.appendChild(badge);
+                }
+                if (script.isUniversal) {
+                    const badge = document.createElement('span');
+                    badge.className = 'badge badge-universal';
+                    badge.innerHTML = '🌐 Universal';
+                    badges.appendChild(badge);
+                }
+
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-btn';
+                copyBtn.innerHTML = '📋 Copy Script';
+                copyBtn.onclick = () => copyScript(script, copyBtn);
+
+                card.appendChild(title);
+                card.appendChild(meta);
+                card.appendChild(desc);
+                if (badges.children.length > 0) card.appendChild(badges);
+                card.appendChild(copyBtn);
+
+                scriptsContainer.appendChild(card);
+            }
+        }
+
+        async function copyScript(script, button) {
+            let code;
+            if (script.isLocal) {
+                code = script.code;
+            } else if (script.script) {
+                code = script.script;
+            } else {
+                try {
+                    const rawUrl = `https://scriptblox.com/api/script/raw/${script.slug}`;
+                    const response = await fetch(rawUrl);
+                    code = await response.text();
+                } catch (error) {
+                    alert('Error fetching script code.');
+                    console.error(error);
+                    return;
+                }
+            }
+
+            try {
+                await navigator.clipboard.writeText(code);
+                button.innerHTML = '✅ Copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.innerHTML = '📋 Copy Script';
+                    button.classList.remove('copied');
+                }, 2000);
+            } catch (error) {
+                const textArea = document.createElement('textarea');
+                textArea.value = code;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                button.innerHTML = '✅ Copied!';
+                button.classList.add('copied');
+                setTimeout(() => {
+                    button.innerHTML = '📋 Copy Script';
+                    button.classList.remove('copied');
+                }, 2000);
+            }
+        }
+
+        addBtn.addEventListener('click', addUserScript);
+        window.onload = loadScripts;
+    </script>
+</body>
+</html>
